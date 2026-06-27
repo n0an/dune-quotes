@@ -195,6 +195,112 @@ button:active {
   transform: translateY(1px);
 }
 
+/* --- Name generator --- */
+.generator {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+  color: var(--spice);
+}
+
+.section-divider::before,
+.section-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--border), transparent);
+}
+
+.section-divider span {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.generator-intro {
+  margin: 0;
+  text-align: center;
+  font-style: italic;
+  color: var(--ink-dim);
+  font-size: 1.05rem;
+}
+
+.name-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  transition: opacity 0.25s ease;
+}
+
+.name-card.fading {
+  opacity: 0;
+}
+
+.name-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.85rem;
+}
+
+#char-name {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 2.1rem;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.gender-badge {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--spice);
+  white-space: nowrap;
+}
+
+.char-desc {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.65;
+  color: var(--ink-dim);
+  max-height: 16rem;
+  overflow-y: auto;
+}
+
+.char-link {
+  align-self: flex-start;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--spice);
+  text-decoration: none;
+  border-bottom: 1px solid var(--spice-deep);
+  padding-bottom: 0.1rem;
+}
+
+.char-link:hover {
+  color: var(--ink);
+}
+
 .api-help {
   background: var(--bg-card);
   border: 1px solid var(--border);
@@ -251,5 +357,11 @@ button:active {
   }
   .quote-card {
     padding: 2rem 1.25rem;
+  }
+  #char-name {
+    font-size: 1.6rem;
+  }
+  .name-card {
+    padding: 1.5rem 1.25rem;
   }
 }

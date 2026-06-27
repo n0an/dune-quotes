@@ -49,6 +49,35 @@
         <button id="next-btn" type="button">Next quote</button>
       </div>
 
+      <section class="generator" aria-label="Name generator">
+        <div class="section-divider"><span>The Naming</span></div>
+        <p class="generator-intro">A name summoned from the Imperium, with the history it carries.</p>
+
+        <div class="filters">
+          <label>
+            <span>Lineage</span>
+            <select id="gender-filter">
+              <option value="">All names</option>
+              <option value="masc">Masculine</option>
+              <option value="fem">Feminine</option>
+            </select>
+          </label>
+        </div>
+
+        <article id="name-card" class="name-card">
+          <div class="name-head">
+            <h2 id="char-name">Loading…</h2>
+            <span id="char-gender" class="gender-badge"></span>
+          </div>
+          <p id="char-desc" class="char-desc"></p>
+          <a id="char-link" class="char-link" href="#" target="_blank" rel="noopener" hidden>Read more →</a>
+        </article>
+
+        <div class="actions">
+          <button id="generate-btn" type="button">Generate name</button>
+        </div>
+      </section>
+
       <details class="api-help">
         <summary>API</summary>
         <ul>
@@ -56,6 +85,8 @@
           <li><code>GET /api/all</code> — every quote</li>
           <li><code>GET /api/book/:n</code> — quotes from book <em>n</em> (0–6; 0 = cross-book)</li>
           <li><code>GET /api/theme/:name</code> — quotes by theme</li>
+          <li><code>GET /api/character/random</code> — random Dune character name (supports <code>?gender=masc|fem</code>)</li>
+          <li><code>GET /api/character/all</code> — every character (supports <code>?gender=</code>)</li>
           <li><code>GET /api/meta</code> — books, themes, count</li>
         </ul>
       </details>
