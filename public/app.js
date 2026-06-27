@@ -74,3 +74,56 @@ themeFilter.addEventListener('change', nextQuote);
   populateFilters(meta);
   await nextQuote();
 })();
+
+// --- Name generator ---------------------------------------------------------
+const nameCard = document.getElementById('name-card');
+const nameEl = document.getElementById('char-name');
+const genderEl = document.getElementById('char-gender');
+const descEl = document.getElementById('char-desc');
+const linkEl = document.getElementById('char-link');
+const generateBtn = document.getElementById('generate-btn');
+const genderFilter = document.getElementById('gender-filter');
+
+const GENDER_LABEL = { masc: 'Masculine', fem: 'Feminine' };
+
+async function fetchCharacter() {
+  const params = new URLSearchParams();
+  if (genderFilter.value) params.set('gender', genderFilter.value);
+  const url = 'api/character/random' + (params.toString() ? `?${params}` : '');
+  const res = await fetch(url);
+  if (!res.ok) return null;
+  return res.json();
+}
+
+function renderCharacter(c) {
+  if (!c) {
+    nameEl.textContent = 'No name matches that lineage.';
+    genderEl.textContent = '';
+    descEl.textContent = '';
+    linkEl.hidden = true;
+    return;
+  }
+  nameEl.textContent = c.name;
+  genderEl.textContent = GENDER_LABEL[c.gender] || '';
+  descEl.textContent = c.description || '';
+  if (c.url) {
+    linkEl.href = c.url;
+    linkEl.hidden = false;
+  } else {
+    linkEl.hidden = true;
+  }
+}
+
+async function generateName() {
+  nameCard.classList.add('fading');
+  const c = await fetchCharacter();
+  setTimeout(() => {
+    renderCharacter(c);
+    nameCard.classList.remove('fading');
+  }, 200);
+}
+
+generateBtn.addEventListener('click', generateName);
+genderFilter.addEventListener('change', generateName);
+
+generateName();

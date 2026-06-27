@@ -12,6 +12,8 @@ A small site + JSON API serving quotes from Frank Herbert's six Dune novels.
 | `GET /api/all` | Every quote with metadata. |
 | `GET /api/book/:n` | All quotes from book `n` (0 = cross-book, 1 = Dune ... 6 = Chapterhouse). |
 | `GET /api/theme/:name` | Quotes by theme: `bene-gesserit`, `mentat`, `fremen`, `atreides`, `irulan`, `leto-ii`, `general`. |
+| `GET /api/character/random` | Random Dune character name with its history. Supports `?gender=masc|fem`. |
+| `GET /api/character/all` | Every character. Supports `?gender=masc|fem`. |
 | `GET /api/meta` | Books and themes available, total count. |
 
 CORS is open (`Access-Control-Allow-Origin: *`).
@@ -26,11 +28,14 @@ api/            Vercel serverless functions (one per endpoint)
   meta.js
   book/[n].js
   theme/[name].js
+  character/random.js   Random character name generator
+  character/all.js      All characters
 public/         Static frontend (served by Vercel at root)
   index.html
   style.css
   app.js
-quotes.json     Source of truth — edit here to add quotes
+quotes.json     Source of truth for quotes — edit here to add quotes
+characters.json Source of truth for the name generator (from the MyNames catalog)
 vercel.json     Vercel config (output dir, CORS headers)
 ```
 
